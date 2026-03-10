@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games Design Portfolio</title>
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+   
+    <style>
+        :root {
+            --bg-dark: #0d0d0b; /* Deep Black-Brown */
+            --accent-gold: #ffcc00; /* Primary Gold */
+            --muted-gold: rgba(255, 204, 0, 0.12);
+            --panel-dark: #1a1a17; /* Dark Slate */
+            --light-gold: #ffefaf;
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Changed gradient to a deep gold/amber hue */
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #1a1400 60%);
+            color: var(--text);
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(90deg, rgba(255, 204, 0, 0.06), rgba(0,0,0,0.2));
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .section {
+            padding: 2rem;
+            background: linear-gradient(180deg, rgba(255, 140, 0, 0.12), transparent);
+        }
+ 
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .box {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255, 140, 0, 0.12), #2c2c2c);
+            height: 280px;
+            border-radius: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            border: 3px solid var(--muted-gold);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+            .box::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at center, rgba(255, 140, 0, 0.12) 0%, rgba(255, 140, 0, 0.12) 40%, transparent 70%);
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                z-index: 2;
+            }
+
+        .box:hover::before {
+                opacity: 1;
+            }
+
+        .box:hover {
+                transform: scale(1.06);
+                border-color: var(--accent-gold);
+                box-shadow: 0 12px 35px rgba(255, 204, 0, 0.3);
+        }
+
+        .box::after {
+                content: "Click to View Project";
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: rgba(0,0,0,0.65);
+                text-align: center;
+                padding: 10px;
+                font-size: 0.9rem;
+                opacity: 0;
+                transform: translateY(100%);
+                transition: all 0.25s ease;
+            }
+
+        .box:hover::after {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .box.active {
+                transform: scale(1.06);
+                border-color: var(--light-gold);
+                box-shadow: 0 12px 30px rgba(255, 140, 0, 0.12);
+            }
+ 
+        .box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+            .box span {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(0, 0, 0, 0.55);
+                padding: 10px 20px;
+                border-radius: 8px;
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: var(--accent-gold);
+                text-align: center;
+                border: 1px solid rgba(255, 140, 0, 0.12);
+            }
+
+        .box img {
+                transition: transform 0.4s ease;
+            }
+
+        .box:hover img {
+                transform: scale(1.08);
+            }
+ 
+        .content {
+            display: block;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            margin-top: 1rem;
+            padding: 0 1.5rem;
+            background: linear-gradient(90deg, rgba(255,77,166,0.03), var(--panel-dark));
+            border-radius: 10px;
+            border-left: 6px solid var(--accent-gold);
+            transition: max-height 0.5s ease-out, opacity 0.4s ease-out, padding 0.5s ease-out;
+            
+            overflow-wrap: break-word;
+	    word-wrap: break-word;
+        }
+ 
+        .content.show {
+            max-height: 500px; /* Sets the maximum size of the box */
+            opacity: 1;
+            overflow-y: auto; /*  THIS IS THE FIX: Adds a scrollbar if content is too tall */
+        }
+ 
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            video {
+                width: 95%;
+            }
+        }
+ 
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                padding: 1rem;
+            }
+            .box {
+                height: 200px;
+            }
+        }
+
+        /* Container for the side-by-side layout */
+        .flex-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .game-container {
+            flex: 1;
+            min-width: 300px;
+            border: 4px solid var(--accent-gold); /* Now uses the Gold variable */
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+            background: #000;
+            box-sizing: border-box;
+        }
+
+        .game-description {
+            flex: 1;
+            min-width: 300px;
+            box-sizing: border-box;
+            padding: 10px;
+        }
+
+        .game-gallery {
+            margin-top: 40px;
+        }
+
+        .game-gallery h3 {
+                margin-bottom: 15px;
+            }
+
+        .gallery-grid img {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--accent-gold);
+        }
+
+
+            .gallery-grid img:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 15px rgba(255, 249, 196, 0.6);
+            }
+
+        .image-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+            .image-viewer img {
+                max-width: 90%;
+                max-height: 90%;
+                border-radius: 10px;
+                border: 3px solid var(--accent-gold);
+            }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .img3 {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="imageViewer" class="image-viewer" onclick="closeImage()">
+        <img id="viewerImage" src="">
+    </div>
+
+    <div class="page-wrapper">
+        <header>
+            <h1>Games Design Portfolio</h1>
+            <p>Creation timeline:</p>
+            <p>Game Three (June 2025)</p>
+            <p>Game Two (December 2025)</p>
+            <p>Game One (February 2026)</p>
+        </header>
+
+        <section class="section">
+            <h2>GAME DESIGN</h2>
+            <div class="grid">
+                <div class="box" onclick="toggleContent('ao1')">
+                    <img src="GAME_ONE_SS.png" alt="Game One">
+                    <span>GAME ONE</span>
+                </div>
+                <div class="box" onclick="toggleContent('ao2')">
+                    <img src="GAME_TWO_SS.png" alt="Game Two">
+                    <span>GAME TWO</span>
+                </div>
+                <div class="box" onclick="toggleContent('ao3')">
+                    <img src="GAME_THREE_SS.png" alt="Game Three">
+                    <span>GAME THREE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 01-->
+        <div id="ao1" class="content">
+            <div class="flex-container">
+                <!-- GAME CONTAINER + GAME -->
+                <div class="game-container">
+                    <iframe id="ao1-game"
+                            data-src="https://keg7456.github.io/game-port-3/game_3/index.html"
+                            style="width:100%; height:450px;"
+                            frameborder="0"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- GAME DESCRIPTION -->
+                <div class="game-description">
+                    <h1 style="color: var(--accent-gold); margin-top: 0;">Game One: Dungeon Tower [JUN/25]</h1>
+                    <p>
+                        The first game I've comitted to making was for a college assignment in computer games development. We were all given the same scenario (Create a looping game similar to
+                        a top-down shooter that focuses on an 8-12 age demographic) and I decided to attempt a platformer that combines the elements of a dungeon and a typical fighting game that
+                        shouldn't be too difficult for a kid to play. Looking back on it now almost a year later, there are definitely some issues with the game that I should've corrected prior to
+                        uploading the game. The full game was to include several other attributes like a shop floor containing health items and upgrades for the players character and utilities.
+                        However, there is only so much you can do with the free version of Construct 3 before you can't add much more to the game.
+                    </p>
+
+                    <p>
+                        There are subtle differences between the two levels that are miscellaneous and often easily missable the first time playing around, such as the sky growing darker or the
+                        extra number of lights that are there to emphasise the idea that the player is moving up a level of stairs for each new floor.
+                    </p>
+
+                    <h3 style="color: var(--accent-gold); margin-top: 0;">Game Progess - Thoughts and Considerations</h3>
+
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                        <li>Designed in Construct 3</li>
+                        <li>Level Design & Lighting</li>
+                    </ul>
+
+                    <p>
+                        After the initial game development, I took some time to act as an alpha and beta tester to test several categories:
+                    </p>
+
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                        <li>Player movement</li>
+                        <li>Player collision (both enemies)</li>
+                        <li>Enemy collision with weapon (both enemies)</li>
+                        <li>Level progression at <b>750</b> points</li>
+                        <li>Score system</li>
+                        <li>Spawn system</li>
+                        <li>UI (GAME OVER & Score)</li>
+                    </ul>
+
+                    <p>
+                        The outstanding test bug with this is the score system. During development I did find some big issues like incorrect points being given to the player if they spam the
+                        attack button, enemies disappearing into the floor after being defeated and enemies not spawning in whatsoever after a period of time, but these are issues that come and go.
+                        Admittedly, I still need to investigate the game to see if I can respond to these problems.
+                    </p>
+
+                    <!-- CREDITS -->
+                    <h3>ASSET CREDITS</h3>
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                            <li><a href="https://szadiart.itch.io/pixle-castle-2d" style="color: var(--light-gold);">Asset Pack</a></li>
+                            <li><a href="https://pimen.itch.io/magical-animation-effects" style="color: var(--light-gold);">Sword effect</a></li>
+                            <li><a href="https://astrobob.itch.io/animated-pixel-art-skeleton" style="color: var(--light-gold);">Skeleton (Enemy)</a></li>
+                            <li><a href="https://xzany.itch.io/flying-demon-2d-pixel-art" style="color: var(--light-gold);">Demon (Enemy)</a></li>
+                            <li><a href="https://szadiart.itch.io/2d-soulslike-character" style="color: var(--light-gold);">Player</a></li>
+                    </ul>
+                    </div>
+
+                    <!-- GALLERY -->
+                    <div class="gallery-grid">
+                        <img src="game_1_photo1.jpg" class="img1" onclick="openImage(this.src)">
+                        <img src="game_1_photo2.jpg" class="img2" onclick="openImage(this.src)">
+                        <img src="game_1_photo3.jpg" class="img3" onclick="openImage(this.src)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME 02 -->
+        <div id="ao2" class="content">
+            <div class="flex-container">
+                <!-- GAME CONTAINER + GAME -->
+                <div class="game-container">
+                    <iframe id="ao2-game"
+                            data-src="https://keg7456.github.io/game-port-2/game_2/index.html"
+                            style="width:100%; height:450px;"
+                            frameborder="0"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- GAME DESCRIPTION -->
+                <div class="game-description">
+                    <h1 style="color: var(--accent-gold); margin-top: 0;">Game Two: Sleigh Scout [DEC/25]</h1>
+                    <p>
+                        I finished my assignment surrounding this game very recently, with the overall documentation being finished just before I started working
+                        on game three. This is another piece of work I've made for college with relatively the same prompt given to us for the previous unit. Only that
+                        this time, we'd be making a mobile application. For me, the main challenge I faced was arranging the actual scenery for this game. I worried that
+                        there were times where the scenery was too bare or drags the attention away from the game. I still do! 
+                    </p>
+
+                    <p>
+                        If it wasn't obvious from the title or the font on the text, the game is themed around festivities. Specifically Christmas. Though I did have
+                        some other inspirations around the scenery, such as Snowdin from Undertale.
+                    </p>
+
+                    <h3 style="color: var(--accent-gold); margin-top: 0;">Game Progess - Thoughts and Considerations</h3>
+
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                        <li>Designed in Construct 3</li>
+                        <li>Level Design & Lighting</li>
+                    </ul>
+
+                    <p>
+                        Just like Dungeon Tower, I took some time to act as an alpha and beta tester to test several categories:
+                    </p>
+
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                        <li>Availability of different game modes</li>
+                        <li>Player movement</li>
+                        <li>Present collision with Enemy (both enemies)</li>
+                        <li>Score system</li>
+                        <li>Progress bar to Challenge Level</li>
+                        <li>UI (GAME OVER & Score)</li>
+                        <li>Main Menu</li>
+                    </ul>
+
+                    <p>
+                        Unlike Dungeon Tower, the majority of my tests were successful! The main issue I had (which has thankfully been resolved)
+                        was that the level 2 enemies (slimes) weren't displaying how much health was on them, unlike the level 1 enemies (skeleton). 
+                        Out of the three games, this game has been played the most outside of assignment purposes by a few friends who acted as beta testers.
+                        The gallery shown here is actually from one of the testers themselves!
+                    </p>
+
+                    <!-- CREDITS -->
+                    <h3>ASSET CREDITS</h3>
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                            <li><a href="https://brullov.itch.io/2d-platformer-asset-pack-castle-of-despair" style="color: var(--light-gold);">Asset Pack (Normal)</a></li>
+                            <li><a href="https://xenophero.itch.io/rock-sprites" style="color: var(--light-gold);">Asset Pack (Challenge)</a>
+                            <a href="https://lamorapedia.itch.io/grasslands-free" style="color: var(--light-gold);">Asset Pack (Challenge)</a></li>
+                            <li><a href="https://captainskolot.itch.io/christmas-pack-gifts-trees-snowman-pixelart-pixel-art-sprite-top-down-christmas" style="color: var(--light-gold);">Present</a></li>
+                            <li><a href="https://micaellebritto.itch.io/skeleton-sprite" style="color: var(--light-gold);">Skeleton (Enemy)</a></li>
+                            <li><a href="https://pixel-ap.itch.io/top-down-slime-enemy" style="color: var(--light-gold);">Slime (Enemy)</a></li>
+                            <li><a href="https://micaellebritto.itch.io/skeleton-sprite" style="color: var(--light-gold);">Player</a></li>
+                            <li>Particles (unknown - user was Anonymous)</li>
+                            <li><a href="https://cooltext.com/Logo-Design-Iceberg" style="color: var(--light-gold);">Game text</a></li>
+                            <li><a href="https://www.textstudio.com/" style="color: var(--light-gold);">Game over text</a></li>
+                    </ul>
+
+                </div>
+
+                <!-- GALLERY -->
+                <div class="gallery-grid">
+                    <img src="game_2_photo1.jpg" class="img1" onclick="openImage(this.src)">
+                    <img src="game_2_photo2.jpg" class="img2" onclick="openImage(this.src)">
+                    <img src="game_2_photo3.jpg" class="img3" onclick="openImage(this.src)">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- GANE 03 -->
+        <div id="ao3" class="content">
+            <div class="flex-container">
+                <!-- GAME CONTAINER + GAME -->
+                <div class="game-container">
+                    <iframe id="ao3-game"
+                            data-src="https://keg7456.github.io/game-port/finished-game/index.html"
+                            style="width:100%; height:450px;"
+                            frameborder="0"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- GAME DESCRIPTION -->
+                <div class="game-description">
+
+                    <h2 style="color: var(--accent-gold); margin-top: 0;">Game Three: (Name) [FEB/26]</h2>
+
+
+
+                    <p>
+                        The third (and most recent) project was made in my own personal time, intended to be played as some form of a "clicker adventure" game. The narrative is represented
+                        in the games environment and the clues you collect upon discovering the levels. My inspiration behind this was a common directive I've found a lot when asking for writing advise:
+                        show, not tell. I wanted to entertain this idea in a barren environment where the only existing entities is the players character and what would be a myriad of puzzles in a full game.
+                    </p>
+
+                    <p>
+                        There were a few inspirations in my head during this games development, like the fixed camera proportion in classic survival horror games and the artstyle shaping into a visual directive similar
+                        to Oddworld. 
+                    </p>
+
+                    <h3 style="color: var(--accent-gold); margin-top: 0;">Game Progess - Thoughts and Considerations</h3>
+
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                        <li>Designed in Construct 3</li>
+                        <li>Level Design & Lighting</li>
+                    </ul>
+
+                    <p>
+                        My initial idea for the layout came from <a href="https://brullov.itch.io/2d-platformer-asset-pack-castle-of-despair" style="color: var(--light-gold);">the owner of the asset pack</a>, helping
+                        me experiment how I could use roofing to make rooms seem both wider and narrow. With the first area of the room done, I had the idea of where to situate the first puzzle: hiding it somewhere in the scenery.
+                        To me, hiding it behind a painting parallels the notes content: both paintings and poetry tell a story when analysed. They're also an anomaly to the scenery because the otherwise empty hallways don't have a
+                        story to tell. I intended to have the player behaviours go as follows:
+                    </p>
+
+                    <ul>
+                        <li>Player notices the chest first and tries to click it. Chest is unresponsive.</li>
+                        <li>Player notices the door and tries to click it. Door hints at needing a key.</li>
+                        <li>Player clicks on the painting and clicks on the note.</li>
+                        <li>Player goes to the left (the note mentions "West" and "East") and finds the next room.</li>
+                    </ul>
+
+                    <p>
+                        The second half of the layout was where I was running into the mass of my errors. I did have some scrapped ideas, like a rearrangement puzzle of the image and another array of images that players would have to
+                        readjust to obtain the key, but I either ran into too many complications or could not find the right sprites online to cover the job. The lever puzzle was almost scrapped too because the code ran into various issues,
+                        but I managed to keep this into the final game. Incase it wasn't clear in the preview, the solution to the puzzle is reflected in the note: the candles need to be turned on from <b>LEFT</b> (west) to <b>RIGHT</b> (east).
+                    </p>
+
+                    <p>
+                        I also received some advice from alpha testers who were able to test this game for me before it was published here. One of these issues unfortunately remain unresolved as I wasn't able to figure out how to fix the collision
+                        points, but the game is still fairly playable. My main two critiques were that <b>the player needed to be mirrored at the start of the leftmost room</b> and that <b>the player was abruptly stopped by the staircase in therightmost room.</b>
+                    </p>
+
+                    <!-- CREDITS -->
+                    <h3>ASSET CREDITS</h3>
+                    <ul style="list-style-type: square; color: var(--accent-gold);">
+                            <li><a href="https://brullov.itch.io/2d-platformer-asset-pack-castle-of-despair" style="color: var(--light-gold);">Asset Pack & Player</a></li>
+                            <li><a href="https://dantepixels.itch.io/key-items-16x16" style="color: var(--light-gold);">Keys</a></li>
+                            <li><a href="https://jitsukoan.itch.io/picture-frames-mvmz" style="color: var(--light-gold);">Picture (+Frame)</a></li>
+                            <li><a href="https://gamedeveloperstudio.itch.io/scroll-kit" style="color: var(--light-gold);">Scroll Animation</a></li>
+                    </ul>
+                </div>
+
+                <!-- GALLERY -->
+                <div class="gallery-grid">
+                    <img src="game_3_photo1.png" class="img1" onclick="openImage(this.src)">
+                    <img src="game_3_photo2.png" class="img2" onclick="openImage(this.src)">
+                    <img src="game_3_photo3.png" class="img3" onclick="openImage(this.src)">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+        <footer style="text-align: center; padding: 2rem; margin-top: 2rem; background-color: var(--panel-dark); border-top: 2px solid var(--muted-gold);">
+            <p>&copy; Kyla Ellis-Goodfellow (Socials)</p>
+            <p>
+                    TBC
+            </p>
+        </footer>
+
+        <script>
+            function toggleContent(id) {
+
+                const newContent = document.getElementById(id);
+                const newBox = document.querySelector(`.box[onclick="toggleContent('${id}')"]`);
+
+                const currentActiveBox = document.querySelector('.box.active');
+                const currentActiveContent = document.querySelector('.content.show');
+
+                // If clicking the same box, close it
+                if (currentActiveBox === newBox) {
+
+                    const iframe = currentActiveContent?.querySelector("iframe");
+                    if (iframe) iframe.src = "";
+
+                    currentActiveContent.classList.remove('show');
+                    currentActiveBox.classList.remove('active');
+                    return;
+                }
+
+                // Close any currently open section
+                if (currentActiveContent) {
+
+                    const iframe = currentActiveContent.querySelector("iframe");
+                    if (iframe) iframe.src = "";
+
+                    currentActiveContent.classList.remove('show');
+                    currentActiveBox.classList.remove('active');
+                }
+
+                // Open the new section
+                newContent.classList.add('show');
+                newBox.classList.add('active');
+
+                // Start the game when opened
+                const newIframe = newContent.querySelector("iframe");
+                if (newIframe && !newIframe.src) {
+                    newIframe.src = newIframe.dataset.src;
+                }
+
+                // Scroll to the section
+                newContent.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+
+            function openImage(src) {
+                const viewer = document.getElementById("imageViewer");
+                const image = document.getElementById("viewerImage");
+
+                image.src = src;
+                viewer.style.display = "flex";
+            }
+
+            function closeImage() {
+                document.getElementById("imageViewer").style.display = "none";
+            }
+        </script>
+    </div>
+
+</body>
+</html>
+ 
